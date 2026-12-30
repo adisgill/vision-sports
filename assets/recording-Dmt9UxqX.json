@@ -1,0 +1,1276 @@
+{
+ "at": "2026-12-30T05:23:13.381806Z",
+ "digests": {
+  "campaigns": "8f5c42d0fdeaa8e0cbb3b8494440a071082da63d1396fbb563a4491b74dbf48c",
+  "editorial": "f22b844ba0d162488bccbc791c374650c940179a7c8c84a2fe4989149ef01a7c",
+  "recruitment": "e576b0a74bda3884ee9bfaaf7153d38e2153c425089bd90a214623420addad19",
+  "venues": "4980879e02ed91453c3670f5ebbd7a94412d7faa3ecc4b4797de8d44e9b40825"
+ },
+ "fixture": "det-mem-winter",
+ "provider": {
+  "chat": "qwen3:8b",
+  "embedding_version": "nomic-768-v1-0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "quantization": "Q4_K_M",
+  "runtime": "0.40.26"
+ },
+ "recorded_revision": "12a464b30b3795f6346f1d17d8937a4a7bb13dde",
+ "runs": {
+  "campaigns": {
+   "case_id": "C01S",
+   "created_at": "2026-12-30T05:24:06.703051Z",
+   "cutoff": "2026-12-02T23:20:20Z",
+   "decision": {
+    "action": "approve",
+    "at": "2026-12-30T05:24:13.264880Z"
+   },
+   "events": [
+    {
+     "at": "2026-12-30T05:24:07.202601Z",
+     "duration_ms": 0,
+     "evidence_ids": [],
+     "name": "Case pinned",
+     "sequence": 1,
+     "stage": "source",
+     "status": "complete",
+     "summary": "Validated the workspace, case version, decision time and permitted inputs."
+    },
+    {
+     "arguments": {},
+     "at": "2026-12-30T05:24:09.728170Z",
+     "duration_ms": 53,
+     "evidence_ids": [
+      "entity:mercer"
+     ],
+     "name": "Subject resolved",
+     "sequence": 2,
+     "stage": "source",
+     "status": "complete",
+     "summary": "Read 1 scoped evidence records.",
+     "tool": "sports.resolve_entity"
+    },
+    {
+     "arguments": {},
+     "at": "2026-12-30T05:24:09.730311Z",
+     "duration_ms": 92,
+     "evidence_ids": [
+      "fixture:det-mem-winter"
+     ],
+     "name": "Fixture checked",
+     "sequence": 3,
+     "stage": "source",
+     "status": "complete",
+     "summary": "Read 1 scoped evidence records.",
+     "tool": "sports.fixture_as_of"
+    },
+    {
+     "arguments": {},
+     "at": "2026-12-30T05:24:09.732258Z",
+     "duration_ms": 322,
+     "evidence_ids": [
+      "sample:availability:1",
+      "sample:availability:2"
+     ],
+     "name": "Status changes",
+     "sequence": 4,
+     "stage": "source",
+     "status": "complete",
+     "summary": "Read 2 scoped evidence records.",
+     "tool": "sports.availability_delta"
+    },
+    {
+     "arguments": {
+      "limit": 12,
+      "offset": 0
+     },
+     "at": "2026-12-30T05:24:09.734646Z",
+     "duration_ms": 328,
+     "evidence_ids": [
+      "asset:a1",
+      "asset:a2",
+      "asset:a3",
+      "asset:a4",
+      "asset:a5",
+      "asset:a6"
+     ],
+     "name": "Creative dependencies",
+     "sequence": 5,
+     "stage": "source",
+     "status": "complete",
+     "summary": "Read 6 scoped evidence records.",
+     "tool": "assets.find_dependencies"
+    },
+    {
+     "arguments": {
+      "limit": 3
+     },
+     "at": "2026-12-30T05:24:09.736784Z",
+     "duration_ms": 333,
+     "evidence_ids": [
+      "policy:brand:1:2",
+      "policy:brand:1:1",
+      "policy:brand:1:3"
+     ],
+     "name": "Policy retrieval",
+     "sequence": 6,
+     "stage": "source",
+     "status": "complete",
+     "summary": "Combined keyword and embedding matches from approved sources.",
+     "tool": "knowledge.retrieve"
+    },
+    {
+     "at": "2026-12-30T05:24:11.164380Z",
+     "duration_ms": 1249,
+     "evidence_ids": [
+      "sample:availability:2",
+      "policy:brand:1:1"
+     ],
+     "name": "Specialist draft",
+     "sequence": 7,
+     "stage": "analysis",
+     "status": "complete",
+     "summary": "The local model proposed a bounded action for verification."
+    },
+    {
+     "at": "2026-12-30T05:24:11.199743Z",
+     "duration_ms": 29,
+     "evidence_ids": [],
+     "name": "Draft needs review",
+     "sequence": 8,
+     "stage": "check",
+     "status": "failed",
+     "summary": "The label disagrees with the checked record. Review the status, qualifying group and exceptions."
+    },
+    {
+     "at": "2026-12-30T05:24:12.631023Z",
+     "duration_ms": 1302,
+     "evidence_ids": [
+      "sample:availability:2",
+      "policy:brand:1:1"
+     ],
+     "name": "Revised draft",
+     "sequence": 9,
+     "stage": "analysis",
+     "status": "complete",
+     "summary": "The local model proposed a bounded action for verification."
+    },
+    {
+     "at": "2026-12-30T05:24:12.666729Z",
+     "duration_ms": 30,
+     "evidence_ids": [
+      "sample:availability:2",
+      "policy:brand:1:1",
+      "policy:brand:1:2",
+      "policy:brand:1:3",
+      "entity:mercer",
+      "fixture:det-mem-winter",
+      "sample:availability:1",
+      "asset:a1",
+      "asset:a2",
+      "asset:a3",
+      "asset:a4",
+      "asset:a5",
+      "asset:a6"
+     ],
+     "name": "Evidence verified",
+     "sequence": 10,
+     "stage": "check",
+     "status": "complete",
+     "summary": "The copy promises participation without confirmation."
+    },
+    {
+     "at": "2026-12-30T05:24:12.689562Z",
+     "duration_ms": 0,
+     "evidence_ids": [],
+     "name": "Waiting for a reviewer",
+     "sequence": 11,
+     "stage": "approval",
+     "status": "pending",
+     "summary": "Proposal and evidence saved. No action has been applied."
+    },
+    {
+     "at": "2026-12-30T05:24:13.696203Z",
+     "duration_ms": 0,
+     "evidence_ids": [],
+     "name": "Reviewer decision",
+     "sequence": 12,
+     "stage": "approval",
+     "status": "complete",
+     "summary": "Recorded action: approve."
+    },
+    {
+     "at": "2026-12-30T05:24:13.724258Z",
+     "duration_ms": 0,
+     "evidence_ids": [],
+     "name": "Internal result",
+     "sequence": 13,
+     "stage": "approval",
+     "status": "completed",
+     "summary": "The approved copy replaced the internal scheduled preview. No ad was sent."
+    }
+   ],
+   "evidence": [
+    {
+     "at": "2026-12-02T23:20:20Z",
+     "id": "asset:a1",
+     "label": "Creative a1",
+     "source": "sample-campaign-706c84c91a96",
+     "summary": "Watch Kai Mercer play Memphis tonight. · review conflict"
+    },
+    {
+     "at": "2026-12-02T23:20:20Z",
+     "id": "asset:a2",
+     "label": "Creative a2",
+     "source": "sample-campaign-706c84c91a96",
+     "summary": "Shop the Kai Mercer jersey. · keep"
+    },
+    {
+     "at": "2026-12-02T23:20:20Z",
+     "id": "asset:a3",
+     "label": "Creative a3",
+     "source": "sample-campaign-706c84c91a96",
+     "summary": "Mercer remains questionable for tonight. · review stale"
+    },
+    {
+     "at": "2026-12-02T23:20:20Z",
+     "id": "asset:a4",
+     "label": "Creative a4",
+     "source": "sample-campaign-706c84c91a96",
+     "summary": "As of 9 AM, Mercer is questionable. · already sent"
+    },
+    {
+     "at": "2026-12-02T23:20:20Z",
+     "id": "asset:a5",
+     "label": "Creative a5",
+     "source": "sample-campaign-706c84c91a96",
+     "summary": "Watch Detroit vs Memphis tonight. · keep"
+    },
+    {
+     "at": "2026-12-02T23:20:20Z",
+     "id": "asset:a6",
+     "label": "Creative a6",
+     "source": "sample-campaign-706c84c91a96",
+     "summary": "A closer look at Kai’s rookie season. · keep"
+    },
+    {
+     "at": "2026-12-02T23:20:20Z",
+     "id": "entity:mercer",
+     "label": "Resolved subject",
+     "source": "sample-campaign-706c84c91a96",
+     "summary": "Kai Mercer · Detroit"
+    },
+    {
+     "at": "2026-12-02T23:20:20Z",
+     "id": "fixture:det-mem-winter",
+     "label": "Scheduled matchup",
+     "source": "sample-campaign-706c84c91a96",
+     "summary": "Detroit vs Memphis · 2026-12-02T19:00:00-05:00"
+    },
+    {
+     "at": "2026-01-01T00:00:00Z",
+     "id": "policy:brand:1:1",
+     "label": "Appearance and sponsor policy",
+     "source": "Policy v1 · chars 0–242",
+     "summary": "BR-02. Only confirmed participation can support an appearance claim. An available or questionable status does not confirm a start. A player listed out cannot be promoted as playing. Replace an appearance promise with a confirmed team matchup."
+    },
+    {
+     "at": "2026-01-01T00:00:00Z",
+     "id": "policy:brand:1:2",
+     "label": "Appearance and sponsor policy",
+     "source": "Policy v1 · chars 244–474",
+     "summary": "BR-01. Preserve approved sponsor spelling, offer code, URL, locale and disclaimer in the locked footer. A substitute athlete requires separate approval. Never amend sent copy. A jersey listing may stand when participation changes."
+    },
+    {
+     "at": "2026-01-01T00:00:00Z",
+     "id": "policy:brand:1:3",
+     "label": "Appearance and sponsor policy",
+     "source": "Policy v1 · chars 476–653",
+     "summary": "BR-04. Use the latest report observed by the cutoff. A changed availability statement needs a fresh approval. A duplicate observation of the same status creates no new incident."
+    },
+    {
+     "at": "2026-12-02T14:00:40Z",
+     "id": "sample:availability:1",
+     "label": "Availability",
+     "source": "sample-campaign-706c84c91a96",
+     "summary": "Kai Mercer · Questionable · reported 2026-12-02T13:45:00Z"
+    },
+    {
+     "at": "2026-12-02T23:20:20Z",
+     "id": "sample:availability:2",
+     "label": "Availability",
+     "source": "sample-campaign-706c84c91a96",
+     "summary": "Kai Mercer · Out · reported 2026-12-02T23:15:00Z"
+    }
+   ],
+   "id": "recorded-fc13ae6d7e67",
+   "inference": {
+    "attempts": 2,
+    "backend": "GPU",
+    "version": "vision.specialists.5"
+   },
+   "inputs": {
+    "asset": "a1",
+    "snapshot": "late"
+   },
+   "model": "qwen3:8b",
+   "outcome": "The approved copy replaced the internal scheduled preview. No ad was sent.",
+   "product": "campaigns",
+   "proposal": {
+    "action": "review_conflict",
+    "asset_id": "a1",
+    "case_id": "C01S",
+    "evidence_ids": [
+     "sample:availability:2",
+     "policy:brand:1:1",
+     "policy:brand:1:2",
+     "policy:brand:1:3",
+     "entity:mercer",
+     "fixture:det-mem-winter",
+     "sample:availability:1",
+     "asset:a1",
+     "asset:a2",
+     "asset:a3",
+     "asset:a4",
+     "asset:a5",
+     "asset:a6"
+    ],
+    "id": "proposal-bfe66e6183d1",
+    "reason": "The copy promises participation without confirmation.",
+    "requires_approval": true,
+    "result": {
+     "asset_id": "a1",
+     "needs_review": 2,
+     "status": "Out",
+     "variants": [
+      {
+       "id": "a1",
+       "state": "review_conflict"
+      },
+      {
+       "id": "a2",
+       "state": "keep"
+      },
+      {
+       "id": "a3",
+       "state": "review_stale"
+      },
+      {
+       "id": "a4",
+       "state": "already_sent"
+      },
+      {
+       "id": "a5",
+       "state": "keep"
+      },
+      {
+       "id": "a6",
+       "state": "keep"
+      }
+     ]
+    },
+    "revision": 3,
+    "suggestion": "Watch Detroit take on Memphis tonight at 7 PM ET."
+   },
+   "source_version": "sample-campaign-706c84c91a96",
+   "status": "completed",
+   "timing": {
+    "cold": false,
+    "inference_ms": 2551,
+    "to_review_ms": 6559
+   }
+  },
+  "editorial": {
+   "case_id": "E01S",
+   "created_at": "2026-12-30T05:25:06.850100Z",
+   "cutoff": "2026-12-29T00:00:00Z",
+   "decision": {
+    "action": "approve",
+    "at": "2026-12-30T05:25:12.142283Z"
+   },
+   "events": [
+    {
+     "at": "2026-12-30T05:25:07.088724Z",
+     "duration_ms": 0,
+     "evidence_ids": [],
+     "name": "Case pinned",
+     "sequence": 1,
+     "stage": "source",
+     "status": "complete",
+     "summary": "Validated the workspace, case version, decision time and permitted inputs."
+    },
+    {
+     "arguments": {},
+     "at": "2026-12-30T05:25:09.529297Z",
+     "duration_ms": 52,
+     "evidence_ids": [
+      "entity:north"
+     ],
+     "name": "Subject resolved",
+     "sequence": 2,
+     "stage": "source",
+     "status": "complete",
+     "summary": "Read 1 scoped evidence records.",
+     "tool": "sports.resolve_entity"
+    },
+    {
+     "arguments": {
+      "key": "set_pieces"
+     },
+     "at": "2026-12-30T05:25:09.531287Z",
+     "duration_ms": 284,
+     "evidence_ids": [
+      "study:set_pieces"
+     ],
+     "name": "Metric definition",
+     "sequence": 3,
+     "stage": "source",
+     "status": "complete",
+     "summary": "Read 1 scoped evidence records.",
+     "tool": "metrics.lookup"
+    },
+    {
+     "arguments": {
+      "limit": 12,
+      "offset": 0
+     },
+     "at": "2026-12-30T05:25:09.533587Z",
+     "duration_ms": 291,
+     "evidence_ids": [
+      "study:press",
+      "study:set_pieces",
+      "study:counter",
+      "study:long_ball"
+     ],
+     "name": "Claim checks",
+     "sequence": 4,
+     "stage": "source",
+     "status": "complete",
+     "summary": "Read 4 scoped evidence records.",
+     "tool": "metrics.reputation_test"
+    },
+    {
+     "arguments": {
+      "limit": 3
+     },
+     "at": "2026-12-30T05:25:09.535515Z",
+     "duration_ms": 298,
+     "evidence_ids": [
+      "policy:desk:1:2",
+      "policy:desk:1:1",
+      "policy:study:1:1"
+     ],
+     "name": "Policy retrieval",
+     "sequence": 5,
+     "stage": "source",
+     "status": "complete",
+     "summary": "Combined keyword and embedding matches from approved sources.",
+     "tool": "knowledge.retrieve"
+    },
+    {
+     "at": "2026-12-30T05:25:11.337645Z",
+     "duration_ms": 1573,
+     "evidence_ids": [
+      "study:set_pieces",
+      "policy:desk:1:2"
+     ],
+     "name": "Specialist draft",
+     "sequence": 6,
+     "stage": "analysis",
+     "status": "complete",
+     "summary": "The local model proposed a bounded action for verification."
+    },
+    {
+     "at": "2026-12-30T05:25:11.373331Z",
+     "duration_ms": 30,
+     "evidence_ids": [
+      "study:set_pieces",
+      "policy:desk:1:2",
+      "policy:desk:1:1",
+      "policy:study:1:1",
+      "entity:north",
+      "study:press",
+      "study:counter",
+      "study:long_ball"
+     ],
+     "name": "Evidence verified",
+     "sequence": 7,
+     "stage": "check",
+     "status": "complete",
+     "summary": "The effect is measured in percentage points of non-penalty xG share across 91 qualifying games."
+    },
+    {
+     "at": "2026-12-30T05:25:11.394969Z",
+     "duration_ms": 0,
+     "evidence_ids": [],
+     "name": "Waiting for a reviewer",
+     "sequence": 8,
+     "stage": "approval",
+     "status": "pending",
+     "summary": "Proposal and evidence saved. No action has been applied."
+    },
+    {
+     "at": "2026-12-30T05:25:12.388549Z",
+     "duration_ms": 0,
+     "evidence_ids": [],
+     "name": "Reviewer decision",
+     "sequence": 9,
+     "stage": "approval",
+     "status": "complete",
+     "summary": "Recorded action: approve."
+    },
+    {
+     "at": "2026-12-30T05:25:12.413793Z",
+     "duration_ms": 0,
+     "evidence_ids": [],
+     "name": "Internal result",
+     "sequence": 10,
+     "stage": "approval",
+     "status": "completed",
+     "summary": "A reviewed script revision was saved for a new check. Nothing was published."
+    }
+   ],
+   "evidence": [
+    {
+     "at": "2026-12-29T00:00:00Z",
+     "id": "entity:north",
+     "label": "Resolved subject",
+     "source": "sample-study-56572cfa2806",
+     "summary": "North London · North London"
+    },
+    {
+     "at": "2026-01-01T00:00:00Z",
+     "id": "policy:desk:1:1",
+     "label": "Editorial standard",
+     "source": "Policy v1 · chars 0–232",
+     "summary": "An unproven high press is insufficient evidence. A confidence interval crossing zero, an undersized sample or a non-repeatable result cannot establish the reputation or its opposite. Always retain the question and comparison period."
+    },
+    {
+     "at": "2026-01-01T00:00:00Z",
+     "id": "policy:desk:1:2",
+     "label": "Editorial standard",
+     "source": "Policy v1 · chars 234–428",
+     "summary": "Set-piece measurement uses the share of non-penalty expected goals relative to the matchup expectation. Express the difference in percentage points. A percent of goals has the wrong denominator."
+    },
+    {
+     "at": "2026-01-01T00:00:00Z",
+     "id": "policy:study:1:1",
+     "label": "Methodology",
+     "source": "Policy v1 · chars 0–180",
+     "summary": "A reputation estimate is model-supported. Use qualifying games, season, interval and methodology. The comparison is with the matchup baseline. Use dated observations for forecasts."
+    },
+    {
+     "at": "2026-12-29T00:00:00Z",
+     "id": "study:counter",
+     "label": "Counter",
+     "source": "sample-study-56572cfa2806",
+     "summary": "+1.10 percentage points of fast-break share vs expectation · interval -2.80 to +4.90 · n = 84"
+    },
+    {
+     "at": "2026-12-29T00:00:00Z",
+     "id": "study:long_ball",
+     "label": "Long Ball",
+     "source": "sample-study-56572cfa2806",
+     "summary": "-3.40 percentage points of long passes vs expectation · interval -4.80 to -2.00 · n = 92"
+    },
+    {
+     "at": "2026-12-29T00:00:00Z",
+     "id": "study:press",
+     "label": "Press",
+     "source": "sample-study-56572cfa2806",
+     "summary": "-0.01 opponent passes per defensive action below expectation · interval -0.35 to +0.33 · n = 93"
+    },
+    {
+     "at": "2026-12-29T00:00:00Z",
+     "id": "study:set_pieces",
+     "label": "Set Pieces",
+     "source": "sample-study-56572cfa2806",
+     "summary": "+6.33 percentage points of non-penalty xG share vs matchup expectation · interval +1.84 to +10.82 · n = 91"
+    }
+   ],
+   "id": "recorded-88d3bc50afe9",
+   "inference": {
+    "attempts": 1,
+    "backend": "GPU",
+    "version": "vision.specialists.5"
+   },
+   "inputs": {
+    "metric": "set_pieces"
+   },
+   "model": "qwen3:8b",
+   "outcome": "A reviewed script revision was saved for a new check. Nothing was published.",
+   "product": "editorial",
+   "proposal": {
+    "action": "supported",
+    "case_id": "E01S",
+    "evidence_ids": [
+     "study:set_pieces",
+     "policy:desk:1:2",
+     "policy:desk:1:1",
+     "policy:study:1:1",
+     "entity:north",
+     "study:press",
+     "study:counter",
+     "study:long_ball"
+    ],
+    "id": "proposal-3b6b9ffd9eb2",
+    "reason": "The effect is measured in percentage points of non-penalty xG share across 91 qualifying games.",
+    "requires_approval": true,
+    "result": {
+     "claim_id": "claim-a8540cd700ac38d715",
+     "claims": [
+      {
+       "end": 34,
+       "evidence_ids": [
+        "study:press"
+       ],
+       "id": "claim-6a9310845308859eb5",
+       "start": 0,
+       "verdict": "insufficient"
+      },
+      {
+       "end": 115,
+       "evidence_ids": [
+        "study:set_pieces"
+       ],
+       "id": "claim-0b9bcf041221e7b9e7",
+       "start": 35,
+       "verdict": "supported"
+      },
+      {
+       "end": 173,
+       "evidence_ids": [],
+       "id": "claim-77a2f20adcd97b33de",
+       "start": 116,
+       "verdict": "opinion"
+      },
+      {
+       "end": 242,
+       "evidence_ids": [
+        "study:set_pieces"
+       ],
+       "id": "claim-a8540cd700ac38d715",
+       "start": 174,
+       "verdict": "contradicted"
+      }
+     ],
+     "metric": "set_pieces",
+     "sample": 91,
+     "unit": "percentage points of non-penalty xG share vs matchup expectation"
+    },
+    "revision": 3,
+    "suggestion": "North London generated a share of non-penalty xG from set pieces 6.33 percentage points above matchup expectation."
+   },
+   "source_version": "sample-study-56572cfa2806",
+   "status": "completed",
+   "timing": {
+    "cold": false,
+    "inference_ms": 1573,
+    "to_review_ms": 5276
+   }
+  },
+  "recruitment": {
+   "case_id": "R01",
+   "created_at": "2026-12-30T05:27:14.457554Z",
+   "cutoff": "2026-06-01T00:00:00Z",
+   "decision": {
+    "action": "approve",
+    "at": "2026-12-30T05:27:19.715816Z"
+   },
+   "events": [
+    {
+     "at": "2026-12-30T05:27:14.643216Z",
+     "duration_ms": 0,
+     "evidence_ids": [],
+     "name": "Case pinned",
+     "sequence": 1,
+     "stage": "source",
+     "status": "complete",
+     "summary": "Validated the workspace, case version, decision time and permitted inputs."
+    },
+    {
+     "arguments": {
+      "limit": 12,
+      "offset": 0
+     },
+     "at": "2026-12-30T05:27:17.049152Z",
+     "duration_ms": 35,
+     "evidence_ids": [
+      "profile:P2",
+      "profile:P1",
+      "profile:P3",
+      "profile:P4",
+      "profile:P5"
+     ],
+     "name": "Eligibility and scores",
+     "sequence": 2,
+     "stage": "source",
+     "status": "complete",
+     "summary": "Read 5 scoped evidence records.",
+     "tool": "scout.rank_candidates"
+    },
+    {
+     "arguments": {
+      "limit": 3
+     },
+     "at": "2026-12-30T05:27:17.051370Z",
+     "duration_ms": 244,
+     "evidence_ids": [
+      "policy:brief:1:1",
+      "policy:brief:1:2",
+      "policy:brief:1:3"
+     ],
+     "name": "Policy retrieval",
+     "sequence": 3,
+     "stage": "source",
+     "status": "complete",
+     "summary": "Combined keyword and embedding matches from approved sources.",
+     "tool": "knowledge.retrieve"
+    },
+    {
+     "at": "2026-12-30T05:27:18.452348Z",
+     "duration_ms": 1261,
+     "evidence_ids": [
+      "profile:P2",
+      "policy:brief:1:1"
+     ],
+     "name": "Specialist draft",
+     "sequence": 4,
+     "stage": "analysis",
+     "status": "complete",
+     "summary": "The local model proposed a bounded action for verification."
+    },
+    {
+     "at": "2026-12-30T05:27:18.488463Z",
+     "duration_ms": 30,
+     "evidence_ids": [
+      "profile:P2",
+      "policy:brief:1:1",
+      "policy:brief:1:2",
+      "policy:brief:1:3",
+      "profile:P1",
+      "profile:P3",
+      "profile:P4",
+      "profile:P5"
+     ],
+     "name": "Evidence verified",
+     "sequence": 5,
+     "stage": "check",
+     "status": "complete",
+     "summary": "P2 leads the eligible cohort at 80.8 out of 100."
+    },
+    {
+     "at": "2026-12-30T05:27:18.510540Z",
+     "duration_ms": 0,
+     "evidence_ids": [],
+     "name": "Waiting for a reviewer",
+     "sequence": 6,
+     "stage": "approval",
+     "status": "pending",
+     "summary": "Proposal and evidence saved. No action has been applied."
+    },
+    {
+     "at": "2026-12-30T05:27:20.398987Z",
+     "duration_ms": 0,
+     "evidence_ids": [],
+     "name": "Reviewer decision",
+     "sequence": 7,
+     "stage": "approval",
+     "status": "complete",
+     "summary": "Recorded action: approve."
+    },
+    {
+     "at": "2026-12-30T05:27:20.427372Z",
+     "duration_ms": 0,
+     "evidence_ids": [],
+     "name": "Internal result",
+     "sequence": 8,
+     "stage": "approval",
+     "status": "completed",
+     "summary": "Shortlist saved for review. No club or athlete was contacted."
+    }
+   ],
+   "evidence": [
+    {
+     "at": "2026-01-01T00:00:00Z",
+     "id": "policy:brief:1:1",
+     "label": "Scouting brief",
+     "source": "Policy v1 · chars 0–177",
+     "summary": "Apply sport, position, competition, season, currency, minutes and fee constraints first. An unknown fee or salary requires a manual check. Never auto-rank an incomplete profile."
+    },
+    {
+     "at": "2026-01-01T00:00:00Z",
+     "id": "policy:brief:1:2",
+     "label": "Scouting brief",
+     "source": "Policy v1 · chars 179–379",
+     "summary": "Use complete role, creation and availability ratings in a comparable cohort. For a weighted score, divide the sum of weighted ratings by the positive total weight. Break ties using stable identifiers."
+    },
+    {
+     "at": "2026-01-01T00:00:00Z",
+     "id": "policy:brief:1:3",
+     "label": "Scouting brief",
+     "source": "Policy v1 · chars 381–574",
+     "summary": "A shortlist supports human review. No hiring, trade, financial commitment or contact is authorized. Preserve missing values, source scopes and downside. Keep fee and salary currencies distinct."
+    },
+    {
+     "at": "2026-06-01T00:00:00Z",
+     "id": "profile:P1",
+     "label": "A. Vale",
+     "source": "sample-agency-e1051a585fe0",
+     "summary": "78.8 / 100 · eligible"
+    },
+    {
+     "at": "2026-06-01T00:00:00Z",
+     "id": "profile:P2",
+     "label": "R. Lake",
+     "source": "sample-agency-e1051a585fe0",
+     "summary": "80.8 / 100 · eligible"
+    },
+    {
+     "at": "2026-06-01T00:00:00Z",
+     "id": "profile:P3",
+     "label": "C. Bay",
+     "source": "sample-agency-e1051a585fe0",
+     "summary": "Wrong role"
+    },
+    {
+     "at": "2026-06-01T00:00:00Z",
+     "id": "profile:P4",
+     "label": "B. Park",
+     "source": "sample-agency-e1051a585fe0",
+     "summary": "Unknown fee"
+    },
+    {
+     "at": "2026-06-01T00:00:00Z",
+     "id": "profile:P5",
+     "label": "T. North",
+     "source": "sample-agency-e1051a585fe0",
+     "summary": "Minutes below floor"
+    }
+   ],
+   "id": "recorded-0a13ed1b309b",
+   "inference": {
+    "attempts": 1,
+    "backend": "GPU",
+    "version": "vision.specialists.5"
+   },
+   "inputs": {
+    "budget_cents": 250000000,
+    "minutes_floor": 900,
+    "role": "LW",
+    "sport": "football",
+    "weights": [
+     50,
+     30,
+     20
+    ]
+   },
+   "model": "qwen3:8b",
+   "outcome": "Shortlist saved for review. No club or athlete was contacted.",
+   "product": "recruitment",
+   "proposal": {
+    "action": "review_shortlist",
+    "case_id": "R01",
+    "evidence_ids": [
+     "profile:P2",
+     "policy:brief:1:1",
+     "policy:brief:1:2",
+     "policy:brief:1:3",
+     "profile:P1",
+     "profile:P3",
+     "profile:P4",
+     "profile:P5"
+    ],
+    "id": "proposal-aa374fc78e28",
+    "reason": "P2 leads the eligible cohort at 80.8 out of 100.",
+    "requires_approval": true,
+    "result": {
+     "cohort": 5,
+     "currency": "EUR",
+     "eligible": [
+      "P2",
+      "P1"
+     ],
+     "ranking": [
+      {
+       "contributions": [
+        36.5,
+        26.7,
+        17.6
+       ],
+       "coverage": 1.0,
+       "id": "P2",
+       "reasons": [],
+       "score": 80.8,
+       "status": "Eligible"
+      },
+      {
+       "contributions": [
+        45.0,
+        18.6,
+        15.2
+       ],
+       "coverage": 1.0,
+       "id": "P1",
+       "reasons": [],
+       "score": 78.8,
+       "status": "Eligible"
+      },
+      {
+       "contributions": [],
+       "coverage": 1.0,
+       "id": "P3",
+       "reasons": [
+        "Wrong role"
+       ],
+       "score": null,
+       "status": "Excluded"
+      },
+      {
+       "contributions": [],
+       "coverage": 1.0,
+       "id": "P4",
+       "reasons": [
+        "Unknown fee"
+       ],
+       "score": null,
+       "status": "Review"
+      },
+      {
+       "contributions": [],
+       "coverage": 1.0,
+       "id": "P5",
+       "reasons": [
+        "Minutes below floor"
+       ],
+       "score": null,
+       "status": "Excluded"
+      }
+     ]
+    },
+    "revision": 3,
+    "suggestion": "Compare P2 first. Confirm the fee and role assumptions with a reviewer."
+   },
+   "source_version": "sample-agency-e1051a585fe0",
+   "status": "completed",
+   "timing": {
+    "cold": false,
+    "inference_ms": 1261,
+    "to_review_ms": 5269
+   }
+  },
+  "venues": {
+   "case_id": "V01",
+   "created_at": "2026-12-30T05:26:07.553021Z",
+   "cutoff": "2026-11-25T11:00:00Z",
+   "decision": {
+    "action": "approve",
+    "at": "2026-12-30T05:26:12.836924Z"
+   },
+   "events": [
+    {
+     "at": "2026-12-30T05:26:08.004787Z",
+     "duration_ms": 0,
+     "evidence_ids": [],
+     "name": "Case pinned",
+     "sequence": 1,
+     "stage": "source",
+     "status": "complete",
+     "summary": "Validated the workspace, case version, decision time and permitted inputs."
+    },
+    {
+     "arguments": {},
+     "at": "2026-12-30T05:26:10.363774Z",
+     "duration_ms": 251,
+     "evidence_ids": [
+      "capacity:34fcaee6256a743ceb",
+      "baseline:34fcaee6256a743ceb"
+     ],
+     "name": "Coverage comparison",
+     "sequence": 2,
+     "stage": "source",
+     "status": "complete",
+     "summary": "Read 2 scoped evidence records.",
+     "tool": "venue.compare_scenarios"
+    },
+    {
+     "arguments": {
+      "limit": 3
+     },
+     "at": "2026-12-30T05:26:10.365527Z",
+     "duration_ms": 255,
+     "evidence_ids": [
+      "policy:service:1:1",
+      "policy:service:1:2",
+      "policy:service:1:3"
+     ],
+     "name": "Policy retrieval",
+     "sequence": 3,
+     "stage": "source",
+     "status": "complete",
+     "summary": "Combined keyword and embedding matches from approved sources.",
+     "tool": "knowledge.retrieve"
+    },
+    {
+     "at": "2026-12-30T05:26:11.968971Z",
+     "duration_ms": 1451,
+     "evidence_ids": [
+      "capacity:34fcaee6256a743ceb",
+      "policy:service:1:1"
+     ],
+     "name": "Specialist draft",
+     "sequence": 4,
+     "stage": "analysis",
+     "status": "complete",
+     "summary": "The local model proposed a bounded action for verification."
+    },
+    {
+     "at": "2026-12-30T05:26:12.005700Z",
+     "duration_ms": 31,
+     "evidence_ids": [
+      "capacity:34fcaee6256a743ceb",
+      "policy:service:1:1",
+      "policy:service:1:2",
+      "policy:service:1:3",
+      "baseline:34fcaee6256a743ceb"
+     ],
+     "name": "Evidence verified",
+     "sequence": 5,
+     "stage": "check",
+     "status": "complete",
+     "summary": "The scenario leaves 60 server-minutes and 0 kitchen-minutes uncovered before reassignment."
+    },
+    {
+     "at": "2026-12-30T05:26:12.027329Z",
+     "duration_ms": 0,
+     "evidence_ids": [],
+     "name": "Waiting for a reviewer",
+     "sequence": 6,
+     "stage": "approval",
+     "status": "pending",
+     "summary": "Proposal and evidence saved. No action has been applied."
+    },
+    {
+     "at": "2026-12-30T05:26:13.011214Z",
+     "duration_ms": 0,
+     "evidence_ids": [],
+     "name": "Reviewer decision",
+     "sequence": 7,
+     "stage": "approval",
+     "status": "complete",
+     "summary": "Recorded action: approve."
+    },
+    {
+     "at": "2026-12-30T05:26:13.040018Z",
+     "duration_ms": 0,
+     "evidence_ids": [],
+     "name": "Internal result",
+     "sequence": 8,
+     "stage": "approval",
+     "status": "completed",
+     "summary": "Coverage assumptions and exceptions saved in a manager plan. No staff were scheduled."
+    }
+   ],
+   "evidence": [
+    {
+     "at": "2026-11-25T11:00:00Z",
+     "id": "baseline:34fcaee6256a743ceb",
+     "label": "Baseline coverage",
+     "source": "sample-service-51a1b30b6b70",
+     "summary": "111 covers · 60 open server-minutes · 0 open kitchen-minutes"
+    },
+    {
+     "at": "2026-11-25T11:00:00Z",
+     "id": "capacity:34fcaee6256a743ceb",
+     "label": "Selected coverage",
+     "source": "sample-service-51a1b30b6b70",
+     "summary": "111 covers · 60 open server-minutes · 0 open kitchen-minutes"
+    },
+    {
+     "at": "2026-01-01T00:00:00Z",
+     "id": "policy:service:1:1",
+     "label": "Coverage policy",
+     "source": "Policy v1 · chars 0–193",
+     "summary": "Floor capacity is covers per server per half hour. Divide planned arrivals by capacity and round up, then apply the minimum. Account separately for occupied seats and kitchen ticket throughput."
+    },
+    {
+     "at": "2026-01-01T00:00:00Z",
+     "id": "policy:service:1:2",
+     "label": "Coverage policy",
+     "source": "Policy v1 · chars 195–388",
+     "summary": "Merge adjacent staffing gaps by role and quantity. Respect the minimum shift duration, qualified coverage, breaks and cross-training. If no eligible block is available, escalate to the manager."
+    },
+    {
+     "at": "2026-01-01T00:00:00Z",
+     "id": "policy:service:1:3",
+     "label": "Coverage policy",
+     "source": "Policy v1 · chars 390–593",
+     "summary": "Synthetic event turnout is an assumption. Never infer demand from a player status change. Keep the weekly baseline separate from the same-day adjustment. Plans require review and never schedule a person."
+    }
+   ],
+   "id": "recorded-853689048286",
+   "inference": {
+    "attempts": 1,
+    "backend": "GPU",
+    "version": "vision.specialists.5"
+   },
+   "inputs": {
+    "additional": 0,
+    "basis": "scenario",
+    "block": 60,
+    "capacity": 9,
+    "coverBreak": false,
+    "duration": 60,
+    "horizon": "week",
+    "kitchenRate": 12,
+    "percentile": "estimate",
+    "qualified": true,
+    "roleMin": 2,
+    "seats": 94,
+    "site": "arena-bar",
+    "turnout": 0
+   },
+   "model": "qwen3:8b",
+   "outcome": "Coverage assumptions and exceptions saved in a manager plan. No staff were scheduled.",
+   "product": "venues",
+   "proposal": {
+    "action": "cover",
+    "case_id": "V01",
+    "evidence_ids": [
+     "capacity:34fcaee6256a743ceb",
+     "policy:service:1:1",
+     "policy:service:1:2",
+     "policy:service:1:3",
+     "baseline:34fcaee6256a743ceb"
+    ],
+    "id": "proposal-78f3d3cfb019",
+    "reason": "The scenario leaves 60 server-minutes and 0 kitchen-minutes uncovered before reassignment.",
+    "requires_approval": true,
+    "result": {
+     "basis": "rules",
+     "blocks": [
+      {
+       "end": "19:30",
+       "exception": null,
+       "minutes": 60,
+       "option": "Flex support",
+       "role": "floor",
+       "start": "18:30"
+      }
+     ],
+     "capacity": 9,
+     "covers": 111,
+     "kitchen_minutes": 0,
+     "server_minutes": 60,
+     "site": "arena-bar",
+     "slots": [
+      {
+       "binding": [
+        "arrivals"
+       ],
+       "covers": 26,
+       "excess_seats": 0,
+       "gap": 0,
+       "kitchen_gap": 0,
+       "kitchen_required": 2,
+       "occupied": 26,
+       "required": 3,
+       "scheduled": 3,
+       "time": "18:00"
+      },
+      {
+       "binding": [
+        "arrivals"
+       ],
+       "covers": 33,
+       "excess_seats": 0,
+       "gap": 1,
+       "kitchen_gap": 0,
+       "kitchen_required": 2,
+       "occupied": 59,
+       "required": 4,
+       "scheduled": 3,
+       "time": "18:30"
+      },
+      {
+       "binding": [
+        "arrivals"
+       ],
+       "covers": 33,
+       "excess_seats": 0,
+       "gap": 1,
+       "kitchen_gap": 0,
+       "kitchen_required": 2,
+       "occupied": 66,
+       "required": 4,
+       "scheduled": 3,
+       "time": "19:00"
+      },
+      {
+       "binding": [
+        "arrivals"
+       ],
+       "covers": 19,
+       "excess_seats": 0,
+       "gap": 0,
+       "kitchen_gap": 0,
+       "kitchen_required": 1,
+       "occupied": 52,
+       "required": 3,
+       "scheduled": 3,
+       "time": "19:30"
+      }
+     ]
+    },
+    "revision": 3,
+    "suggestion": "Check flex availability with the manager before adding the proposed block."
+   },
+   "source_version": "sample-service-51a1b30b6b70",
+   "status": "completed",
+   "timing": {
+    "cold": false,
+    "inference_ms": 1451,
+    "to_review_ms": 5281
+   }
+  }
+ },
+ "sources": {
+  "campaigns": "sample-campaign-706c84c91a96",
+  "editorial": "sample-study-56572cfa2806",
+  "recruitment": "sample-agency-e1051a585fe0",
+  "venues": "sample-service-51a1b30b6b70"
+ },
+ "tools": "vision.mcp.v1",
+ "transitions": {
+  "approved": [
+   "export",
+   "reset",
+   "adjust"
+  ],
+  "branch": [
+   "adjust",
+   "recalculate",
+   "reset",
+   "propose"
+  ],
+  "proposed": [
+   "approve",
+   "reject",
+   "reset",
+   "adjust"
+  ],
+  "recorded": [
+   "play",
+   "pause",
+   "step",
+   "scrub",
+   "reset",
+   "inspect",
+   "branch"
+  ],
+  "rejected": [
+   "adjust",
+   "reset"
+  ]
+ },
+ "version": "vision.recording.v1"
+}
