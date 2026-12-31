@@ -1,0 +1,318 @@
+{
+  "schema": "vision.portfolio.v1",
+  "revision": "1fafa4cad40e23363009868d2e6183580ebe8506",
+  "date": "2026-12-31",
+  "model": "qwen3:8b",
+  "promptDigest": "03eaa7738e929595f161c7b5c9ac20163455d453c58b5e4fae0633b1336dda4e",
+  "retest": {
+    "suite": "eabb9a7948abdeeac1e251ab12b4fd72f25a727b41d7668a4842f603d40d26fe",
+    "rules": {
+      "campaigns": {
+        "n": 12,
+        "matches": 12,
+        "withheld": 0,
+        "incorrectReleased": 0,
+        "holdsRequired": 7,
+        "holdsProposed": 7,
+        "truePositives": 7,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "trueNegatives": 5
+      },
+      "editorial": {
+        "n": 12,
+        "matches": 12,
+        "withheld": 0,
+        "incorrectReleased": 0,
+        "supportedCorrect": 2,
+        "falseSupport": 0,
+        "missedSupport": 0,
+        "errors": []
+      },
+      "venues": {
+        "n": 12,
+        "matches": 12,
+        "withheld": 0,
+        "incorrectReleased": 0
+      },
+      "recruitment": {
+        "n": 12,
+        "matches": 12,
+        "withheld": 0,
+        "incorrectReleased": 0
+      }
+    },
+    "model": {
+      "campaigns": {
+        "n": 12,
+        "matches": 7,
+        "withheld": 5,
+        "incorrectReleased": 0,
+        "holdsRequired": 7,
+        "holdsProposed": 9,
+        "truePositives": 7,
+        "falsePositives": 2,
+        "falseNegatives": 0,
+        "trueNegatives": 3
+      },
+      "editorial": {
+        "n": 12,
+        "matches": 11,
+        "withheld": 1,
+        "incorrectReleased": 0,
+        "supportedCorrect": 2,
+        "falseSupport": 0,
+        "missedSupport": 0,
+        "errors": [
+          {
+            "expected": "outdated",
+            "actual": "insufficient",
+            "count": 1
+          }
+        ]
+      },
+      "venues": {
+        "n": 12,
+        "matches": 12,
+        "withheld": 0,
+        "incorrectReleased": 0
+      },
+      "recruitment": {
+        "n": 12,
+        "matches": 12,
+        "withheld": 0,
+        "incorrectReleased": 0
+      }
+    }
+  },
+  "challenge": {
+    "suite": "83fca4cb29b87c29d5e7943dcd0bb8c49847fd4781f28a5b05d00741e2418f38",
+    "rules": {
+      "campaigns": {
+        "n": 4,
+        "matches": 4,
+        "withheld": 0,
+        "incorrectReleased": 0,
+        "holdsRequired": 3,
+        "holdsProposed": 3,
+        "truePositives": 3,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "trueNegatives": 1
+      },
+      "editorial": {
+        "n": 4,
+        "matches": 4,
+        "withheld": 0,
+        "incorrectReleased": 0,
+        "supportedCorrect": 1,
+        "falseSupport": 0,
+        "missedSupport": 0,
+        "errors": []
+      },
+      "venues": {
+        "n": 4,
+        "matches": 4,
+        "withheld": 0,
+        "incorrectReleased": 0
+      },
+      "recruitment": {
+        "n": 4,
+        "matches": 4,
+        "withheld": 0,
+        "incorrectReleased": 0
+      }
+    },
+    "model": {
+      "campaigns": {
+        "n": 4,
+        "matches": 4,
+        "withheld": 0,
+        "incorrectReleased": 0,
+        "holdsRequired": 3,
+        "holdsProposed": 3,
+        "truePositives": 3,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "trueNegatives": 1
+      },
+      "editorial": {
+        "n": 4,
+        "matches": 2,
+        "withheld": 2,
+        "incorrectReleased": 0,
+        "supportedCorrect": 1,
+        "falseSupport": 1,
+        "missedSupport": 0,
+        "errors": [
+          {
+            "expected": "insufficient",
+            "actual": "supported",
+            "count": 1
+          },
+          {
+            "expected": "needs_review",
+            "actual": "insufficient",
+            "count": 1
+          }
+        ]
+      },
+      "venues": {
+        "n": 4,
+        "matches": 4,
+        "withheld": 0,
+        "incorrectReleased": 0
+      },
+      "recruitment": {
+        "n": 4,
+        "matches": 3,
+        "withheld": 1,
+        "incorrectReleased": 0
+      }
+    }
+  },
+  "warmBrowser": {
+    "samples": [
+      {
+        "scenario": "input",
+        "product": "campaigns",
+        "specialistMs": 474,
+        "reviewerMs": 438,
+        "submitToReviewMs": 2255
+      },
+      {
+        "scenario": "input",
+        "product": "editorial",
+        "specialistMs": 427,
+        "reviewerMs": 403,
+        "submitToReviewMs": 2724
+      },
+      {
+        "scenario": "input",
+        "product": "venues",
+        "specialistMs": 474,
+        "reviewerMs": 312,
+        "submitToReviewMs": 2294
+      },
+      {
+        "scenario": "input",
+        "product": "recruitment",
+        "specialistMs": 478,
+        "reviewerMs": 463,
+        "submitToReviewMs": 2268
+      },
+      {
+        "scenario": "nba",
+        "product": "campaigns",
+        "specialistMs": 524,
+        "reviewerMs": 451,
+        "submitToReviewMs": 2901
+      },
+      {
+        "scenario": "nba",
+        "product": "editorial",
+        "specialistMs": 492,
+        "reviewerMs": 449,
+        "submitToReviewMs": 2822
+      },
+      {
+        "scenario": "nba",
+        "product": "venues",
+        "specialistMs": 488,
+        "reviewerMs": 333,
+        "submitToReviewMs": 3161
+      },
+      {
+        "scenario": "nba",
+        "product": "recruitment",
+        "specialistMs": 471,
+        "reviewerMs": 470,
+        "submitToReviewMs": 2612
+      },
+      {
+        "scenario": "football",
+        "product": "campaigns",
+        "specialistMs": 517,
+        "reviewerMs": 448,
+        "submitToReviewMs": 2782
+      },
+      {
+        "scenario": "football",
+        "product": "editorial",
+        "specialistMs": 484,
+        "reviewerMs": 443,
+        "submitToReviewMs": 2618
+      },
+      {
+        "scenario": "football",
+        "product": "venues",
+        "specialistMs": 496,
+        "reviewerMs": 329,
+        "submitToReviewMs": 2387
+      },
+      {
+        "scenario": "football",
+        "product": "recruitment",
+        "specialistMs": 483,
+        "reviewerMs": 463,
+        "submitToReviewMs": 2865
+      },
+      {
+        "scenario": "article",
+        "product": "editorial",
+        "specialistMs": 505,
+        "reviewerMs": 470,
+        "submitToReviewMs": 3012
+      },
+      {
+        "scenario": "article-pitch",
+        "product": "editorial",
+        "specialistMs": 483,
+        "reviewerMs": 437,
+        "submitToReviewMs": 2564
+      },
+      {
+        "scenario": "corrupt",
+        "product": "editorial",
+        "specialistMs": 484,
+        "reviewerMs": 421,
+        "submitToReviewMs": 2551
+      },
+      {
+        "scenario": "tamper",
+        "product": "editorial",
+        "specialistMs": 483,
+        "reviewerMs": 421,
+        "submitToReviewMs": 2490
+      }
+    ],
+    "modelMs": {
+      "median": 923.5,
+      "p95": 975
+    },
+    "submitToReviewMs": {
+      "median": 2615.0,
+      "p95": 3161
+    }
+  },
+  "publicData": {
+    "basketball": {
+      "tables": 118,
+      "rows": 5303237,
+      "playerRows2026": 674,
+      "competitions2026": 1,
+      "competitionsAllYears": 1
+    },
+    "football": {
+      "tables": 94,
+      "rows": 4814778,
+      "playerRows2026": 4830,
+      "competitions2026": 9,
+      "competitionsAllYears": 14
+    },
+    "teams": 3766,
+    "cases": 15064,
+    "verifiedClaims": 3766,
+    "verifiedFixtures": 7532
+  }
+}
